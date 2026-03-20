@@ -26,6 +26,8 @@ python gemini_pro_prompts.py
 
 The script prints each prompt section to stdout. Copy-paste them into a Gemini PRO session one part at a time.
 
+👉 **For a full walkthrough** — from opening Gemini PRO to downloading the final images — see the **[Step-by-Step Guide](STEP_BY_STEP_GUIDE.md)**.
+
 ## Key Constraints
 
 - All images are extracted solely from the **original reference video**.
