@@ -1,0 +1,71 @@
+# Villa 360° Video Analysis — Configuration
+# Copy this file to config.local.yaml and fill in your values.
+# The application loads config.local.yaml when present, falling back to this file.
+
+gemini:
+  # Your Google Gemini API key (required for analysis; leave empty to use the
+  # GEMINI_API_KEY environment variable or copy this file to config.local.yaml).
+  api_key: ""
+  # Gemini model to use for visual analysis.
+  model: "gemini-1.5-pro"
+  # Maximum output tokens per Gemini request.
+  max_output_tokens: 2048
+  # Temperature for generation (0.0 – 1.0).
+  temperature: 0.2
+
+video:
+  # Path to the 360° input video file.
+  input_path: "input/360_video.mp4"
+  # Directory where extracted frames are stored.
+  frames_dir: "output/frames"
+  # Extract one frame every N seconds of video.
+  frame_interval_seconds: 2.0
+  # Maximum number of frames to analyse (0 = no limit).
+  max_frames: 0
+
+perspective:
+  # Output resolution (width × height) for each generated perspective image.
+  output_width: 1920
+  output_height: 1080
+  # Horizontal field of view in degrees for perspective projection.
+  fov_degrees: 90
+  # Predefined photographer perspectives to generate for every frame.
+  # Each entry: name, yaw (horizontal °, 0=front), pitch (vertical °, 0=level)
+  viewpoints:
+    - name: "front_facade"
+      yaw: 0
+      pitch: 0
+    - name: "right_facade"
+      yaw: 90
+      pitch: 0
+    - name: "rear_facade"
+      yaw: 180
+      pitch: 0
+    - name: "left_facade"
+      yaw: 270
+      pitch: 0
+    - name: "overhead_detail"
+      yaw: 0
+      pitch: -60
+    - name: "low_angle_dramatic"
+      yaw: 45
+      pitch: 20
+    - name: "three_quarter_view"
+      yaw: 315
+      pitch: -15
+
+analysis:
+  # Directory where Gemini analysis results (JSON) are saved.
+  output_dir: "output/analysis"
+  # Directory where generated perspective images are saved.
+  perspectives_dir: "output/perspectives"
+  # Path to the cumulative dimension knowledge-base JSON file.
+  knowledge_base_path: "output/knowledge_base.json"
+  # Minimum confidence (0.0–1.0) to include a dimension in the knowledge base.
+  dimension_confidence_threshold: 0.6
+
+logging:
+  # Logging level: DEBUG | INFO | WARNING | ERROR
+  level: "INFO"
+  # Log file path (leave empty to log to console only).
+  log_file: "output/analysis.log"
